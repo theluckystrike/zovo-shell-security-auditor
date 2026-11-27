@@ -1,0 +1,289 @@
+{
+  "name": "zovo-shell-security-auditor",
+  "displayName": "Shell & Bash Security Audit",
+  "description": "Inspect .sh, .bash, .zsh, .bashrc, .zshrc and Makefile shell snippets offline in VS Code: injection checks, unquoted variables, strict mode and secret audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-shell-security-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-shell-security-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-shell-security-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "shell",
+    "bash",
+    "zsh",
+    "shellcheck",
+    "security",
+    "audit",
+    "makefile",
+    "linter",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-shellaudit.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-shellaudit.viewer",
+        "displayName": "Shell & Bash Security Audit",
+        "selector": [
+          { "filenamePattern": "*.sh" },
+          { "filenamePattern": "*.bash" },
+          { "filenamePattern": "*.zsh" },
+          { "filenamePattern": ".bashrc" },
+          { "filenamePattern": ".zshrc" },
+          { "filenamePattern": "Makefile" },
+          { "filenamePattern": "*.mk" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoShellaudit.openWith",
+        "title": "Open in Shell & Bash Security Audit",
+        "category": "Shell & Bash Security Audit",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoShellaudit.openSample",
+        "title": "Open the Sample Shell Script",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.openWalkthrough",
+        "title": "Get Started",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.auditShell",
+        "title": "Audit shell security and hygiene (Pro, 1 free try)",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.diffShell",
+        "title": "Compare two shell scripts (Pro, 1 free try)",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.exportShellInventory",
+        "title": "Export shell security inventory (Pro, 1 free try)",
+        "category": "Shell & Bash Security Audit"
+      },
+      {
+        "command": "zovoShellaudit.zovoPro.auditShell",
+        "title": "Zovo Pro: Audit shell security and hygiene"
+      },
+      {
+        "command": "zovoShellaudit.zovoPro.diffShell",
+        "title": "Zovo Pro: Compare two shell scripts"
+      },
+      {
+        "command": "zovoShellaudit.zovoPro.exportShellInventory",
+        "title": "Zovo Pro: Export shell security inventory"
+      },
+      {
+        "command": "zovoShellaudit.zovoTitle.auditShell",
+        "title": "Zovo Pro: Audit shell security and hygiene"
+      },
+      {
+        "command": "zovoShellaudit.zovoTitle.diffShell",
+        "title": "Zovo Pro: Compare two shell scripts"
+      },
+      {
+        "command": "zovoShellaudit.zovoTitle.exportShellInventory",
+        "title": "Zovo Pro: Export shell security inventory"
+      },
+      {
+        "command": "zovoShellaudit.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoShellaudit.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoShellaudit.zovoTitle.auditShell",
+          "when": "activeCustomEditorId == 'zovo-shellaudit.viewer' && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoShellaudit.zovoTitle.diffShell",
+          "when": "activeCustomEditorId == 'zovo-shellaudit.viewer' && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoShellaudit.zovoTitle.exportShellInventory",
+          "when": "activeCustomEditorId == 'zovo-shellaudit.viewer' && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoShellaudit.openWith",
+          "when": "resourceFilename =~ /(\\.bashrc|\\.zshrc|^Makefile$|\\.(sh|bash|zsh|mk))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoShellaudit.zovoPro.auditShell",
+          "when": "resourceFilename =~ /(\\.bashrc|\\.zshrc|^Makefile$|\\.(sh|bash|zsh|mk))$/i && !explorerResourceIsFolder && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoShellaudit.zovoPro.diffShell",
+          "when": "resourceFilename =~ /(\\.bashrc|\\.zshrc|^Makefile$|\\.(sh|bash|zsh|mk))$/i && !explorerResourceIsFolder && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoShellaudit.zovoPro.exportShellInventory",
+          "when": "resourceFilename =~ /(\\.bashrc|\\.zshrc|^Makefile$|\\.(sh|bash|zsh|mk))$/i && !explorerResourceIsFolder && config.zovoShellaudit.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoShellaudit.auditShell", "when": "config.zovoShellaudit.showProTools" },
+        { "command": "zovoShellaudit.diffShell", "when": "config.zovoShellaudit.showProTools" },
+        { "command": "zovoShellaudit.exportShellInventory", "when": "config.zovoShellaudit.showProTools" },
+        { "command": "zovoShellaudit.zovoPro.auditShell", "when": "false" },
+        { "command": "zovoShellaudit.zovoPro.diffShell", "when": "false" },
+        { "command": "zovoShellaudit.zovoPro.exportShellInventory", "when": "false" },
+        { "command": "zovoShellaudit.zovoTitle.auditShell", "when": "false" },
+        { "command": "zovoShellaudit.zovoTitle.diffShell", "when": "false" },
+        { "command": "zovoShellaudit.zovoTitle.exportShellInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Shell & Bash Security Audit",
+      "properties": {
+        "zovoShellaudit.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Shell scripts and Makefiles up to this size open in Shell & Bash Security Audit."
+        },
+        "zovoShellaudit.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed shell entries, functions and findings shown on one page."
+        },
+        "zovoShellaudit.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (shell audit, shell diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoShellaudit.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 shell files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoShellaudit.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.shellaudit.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoShellaudit.start",
+        "title": "Get started with Shell & Bash Security Audit",
+        "description": "Inspect .sh, .bash, .zsh, .bashrc, .zshrc and Makefile shell snippets offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a shell script",
+            "description": "Click any .sh, .bash, .zsh or Makefile in the Explorer, or run Open in Shell & Bash Security Audit.\n[Open the sample shell script](command:zovoShellaudit.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A shell deployment script open in the auditor showing parsed commands, functions, variables and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoShellaudit.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
